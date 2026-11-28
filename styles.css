@@ -675,10 +675,9 @@ img { max-width: 100%; }
 }
 
 .contact-section {
-  /* Leave enough scroll range for the final section to reach the navigation. */
   display: grid;
   align-content: center;
-  min-block-size: calc(100svh - var(--anchor-offset));
+  min-block-size: calc(84svh - var(--anchor-offset));
   padding: 72px 0 86px;
   background: #eef3f6;
 }
