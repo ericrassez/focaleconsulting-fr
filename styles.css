@@ -448,6 +448,17 @@ img { max-width: 100%; }
   color: var(--muted);
 }
 
+.photo-portfolio {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 44px;
+  color: var(--text);
+  text-underline-offset: .2em;
+}
+.photo-portfolio img { display: block; border-radius: 5px; }
+
 .service-content ul {
   display: grid;
   gap: 7px;
