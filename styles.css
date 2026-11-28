@@ -74,19 +74,22 @@ img { max-width: 100%; }
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   color: var(--text);
   text-decoration: none;
 }
-.brand-lockup img { display: block; width: 178px; height: auto; }
-.brand-lockup > span {
+.brand-symbol {
+  flex: none;
+  width: 42px;
+  aspect-ratio: 1;
+  background: url("Logo-Focale-sans-Instagram.png") 15% center / 670% auto no-repeat;
+}
+.brand-name {
   display: grid;
-  gap: 1px;
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
+  gap: 2px;
   line-height: 1.2;
 }
-.brand-lockup strong { font-size: 14px; letter-spacing: -.01em; }
+.brand-lockup strong { font-size: 18px; letter-spacing: -.025em; }
 .brand-lockup small {
   color: var(--muted);
   font-size: 10px;
@@ -325,7 +328,7 @@ img { max-width: 100%; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: start;
   gap: var(--credentials-gap);
   margin: 0;
   padding: 0;
@@ -368,17 +371,23 @@ img { max-width: 100%; }
   to { transform: translateX(-50%); }
 }
 
-.credentials-list strong,
-.credentials-list span { display: block; }
+.credentials-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(2.75rem, 5vw, 4rem);
+}
 
-.credentials-list strong {
-  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+.credentials-logo img {
+  display: block;
+  width: min(100%, 9rem);
+  height: 100%;
+  object-fit: contain;
 }
 
 .credentials-list span {
-  margin-top: 4px;
+  display: block;
+  margin-top: 12px;
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.45;
@@ -827,9 +836,8 @@ img { max-width: 100%; }
 
   .nav-wrap { min-height: 68px; gap: 12px; }
   .brand-lockup { gap: 10px; }
-  .brand-lockup img { width: clamp(80px, 26vw, 118px); }
-  .brand-lockup > span { padding-left: 10px; }
-  .brand-lockup strong { font-size: 12px; }
+  .brand-symbol { width: 34px; }
+  .brand-lockup strong { font-size: 16px; }
   .brand-lockup small { display: none; }
   .menu-toggle { display: block; flex: 0 0 44px; }
 
