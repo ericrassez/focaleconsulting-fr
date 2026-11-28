@@ -295,51 +295,86 @@ img { max-width: 100%; }
 .section { padding: 90px 0; }
 
 .credentials-band {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 26px;
-  align-items: start;
+  --credentials-gap: clamp(1.5rem, 3.5vw, 3.25rem);
   margin-bottom: 24px;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--surface);
+  padding: clamp(30px, 4.5vw, 62px) 0;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+  text-align: center;
 }
 
-.credentials-group + .credentials-group {
-  padding-left: 26px;
-  border-left: 1px solid var(--line);
+.credentials-band h2 {
+  margin-block: 0 clamp(22px, 4vw, 48px);
+  font-size: clamp(1.625rem, 3.5vw, 3.375rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
 }
 
-.credentials-group h2 {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.credentials-band h2 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.credentials-viewport {
+  width: min(100%, 1380px);
+  margin-inline: auto;
 }
 
 .credentials-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  gap: var(--credentials-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.credentials-list[aria-hidden="true"] { display: none; }
+
 .credentials-list li {
-  flex: 1 1 112px;
-  min-width: 0;
+  width: clamp(9rem, 18vw, 15.25rem);
+}
+
+.credentials-band[data-scroll-state="playing"] .credentials-viewport,
+.credentials-band[data-scroll-state="paused"] .credentials-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.credentials-band[data-scroll-state="playing"] .credentials-track,
+.credentials-band[data-scroll-state="paused"] .credentials-track {
+  display: flex;
+  width: max-content;
+  animation: credentials-scroll 40s linear infinite;
+}
+
+.credentials-band[data-scroll-state="paused"] .credentials-track {
+  animation-play-state: paused;
+}
+
+.credentials-band[data-scroll-state="playing"] .credentials-list,
+.credentials-band[data-scroll-state="paused"] .credentials-list {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  padding-inline-end: var(--credentials-gap);
+}
+
+@keyframes credentials-scroll {
+  to { transform: translateX(-50%); }
 }
 
 .credentials-list strong,
 .credentials-list span { display: block; }
 
 .credentials-list strong {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
   line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .credentials-list span {
@@ -347,6 +382,45 @@ img { max-width: 100%; }
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.45;
+}
+
+.credentials-toggle:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: clamp(20px, 3vw, 32px);
+  padding: 4px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.credentials-toggle:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 4px;
+}
+
+.credentials-toggle::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: var(--blue-dark);
+}
+
+.credentials-band[data-scroll-state="playing"] .credentials-toggle::after {
+  width: 9px;
+  height: 11px;
+  border: solid var(--blue-dark);
+  border-width: 0 3px;
 }
 
 .visual-story {
@@ -738,19 +812,6 @@ img { max-width: 100%; }
 
 @media (max-width: 720px) {
   html { scroll-padding-top: 76px; }
-  .credentials-band {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    margin-bottom: 16px;
-    padding: 18px;
-  }
-
-  .credentials-group + .credentials-group {
-    padding: 18px 0 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
   .visual-story {
     width: min(calc(100% - 20px), 1380px);
     padding: 10px 0 48px;

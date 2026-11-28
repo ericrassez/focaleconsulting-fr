@@ -33,9 +33,9 @@ if (year) {
 }
 
 const revealElements = document.querySelectorAll(".reveal");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (reduceMotion || !("IntersectionObserver" in window)) {
+if (motionPreference.matches || !("IntersectionObserver" in window)) {
   revealElements.forEach((element) => element.classList.add("visible"));
 } else {
   const observer = new IntersectionObserver(
@@ -51,4 +51,36 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   );
 
   revealElements.forEach((element) => observer.observe(element));
+}
+
+const credentialsBand = document.querySelector(".credentials-band");
+if (credentialsBand) {
+  const credentialsList = credentialsBand.querySelector(".credentials-list");
+  const scrollToggle = credentialsBand.querySelector(".credentials-toggle");
+  const repeatedList = credentialsList.cloneNode(true);
+  repeatedList.setAttribute("aria-hidden", "true");
+  credentialsList.after(repeatedList);
+
+  const scrollLabels = {
+    playing: "Mettre en pause",
+    paused: "Reprendre le défilement",
+    static: "Lancer le défilement",
+  };
+
+  function setScrollState(state) {
+    credentialsBand.dataset.scrollState = state;
+    scrollToggle.textContent = scrollLabels[state];
+  }
+
+  function applyMotionPreference() {
+    setScrollState(motionPreference.matches ? "static" : "playing");
+  }
+
+  scrollToggle.addEventListener("click", () => {
+    const isPlaying = credentialsBand.dataset.scrollState === "playing";
+    setScrollState(isPlaying ? "paused" : "playing");
+  });
+  motionPreference.addEventListener("change", applyMotionPreference);
+  applyMotionPreference();
+  scrollToggle.hidden = false;
 }

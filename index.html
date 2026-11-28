@@ -10,7 +10,7 @@
   <meta name="google-site-verification" content="EhThSblJz_-Ru8XTJfVXQiU1rNclTcTlG8R4cJeYtHY">
   <link rel="canonical" href="https://focaleconsulting.fr/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=certifications">
+  <link rel="stylesheet" href="assets/styles.css?v=bandeau-defilant">
 </head>
 
 <body>
@@ -76,23 +76,23 @@
       </div>
     </section>
 
-    <div class="container credentials-band" id="certifications">
-      <section class="credentials-group" aria-labelledby="credentials-title">
-        <h2 id="credentials-title">Certifications obtenues</h2>
-        <ul class="credentials-list" role="list">
-          <li><strong>Apple</strong><span>ACSP et ACTC</span></li>
-          <li><strong>Logitech</strong><span>Vidéo, BYOD, accessoires et services · 2025</span></li>
-          <li><strong>Barco</strong><span>ClickShare Product et Technical Specialist</span></li>
-        </ul>
-      </section>
-      <section class="credentials-group" aria-labelledby="technologies-title">
-        <h2 id="technologies-title">Technologies intégrées</h2>
-        <ul class="credentials-list" role="list">
-          <li><strong>Yealink</strong><span>Salles Microsoft Teams</span></li>
-          <li><strong>Synology</strong><span>NAS et sauvegarde</span></li>
-        </ul>
-      </section>
-    </div>
+    <section class="credentials-band" id="certifications" aria-labelledby="credentials-title">
+      <h2 id="credentials-title" class="container">Certifications <em>et technologies</em></h2>
+      <div class="credentials-viewport">
+        <div class="credentials-track" id="credentials-track">
+          <ul class="credentials-list" role="list">
+            <li><strong>Apple</strong><span>ACSP et ACTC</span></li>
+            <li><strong>Logitech</strong><span>Vidéo, BYOD, accessoires et services · 2025</span></li>
+            <li><strong>Barco</strong><span>ClickShare Product et Technical Specialist</span></li>
+            <li><strong>Yealink</strong><span>Salles Microsoft Teams</span></li>
+            <li><strong>Synology</strong><span>NAS et sauvegarde</span></li>
+          </ul>
+        </div>
+      </div>
+      <button class="credentials-toggle" type="button" aria-controls="credentials-track" hidden>
+        Mettre en pause
+      </button>
+    </section>
 
     <section class="visual-story" aria-label="Environnements et solutions Focale Consulting">
       <figure class="visual-main reveal">
@@ -276,6 +276,6 @@
     </div>
   </footer>
 
-  <script src="assets/script.js?v=mobile-2"></script>
+  <script src="assets/script.js?v=bandeau-defilant"></script>
 </body>
 </html>
