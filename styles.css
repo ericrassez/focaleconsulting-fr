@@ -322,6 +322,15 @@ img { max-width: 100%; }
   margin-top: 18px;
 }
 .visual-pair figure { height: min(48vw, 620px); }
+.visual-photographe img { object-position: 16% center; }
+.visual-photographe a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
 .visual-story figcaption {
   position: absolute;
   right: 0;
