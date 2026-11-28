@@ -662,6 +662,7 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 720px) {
+  html { scroll-padding-top: 76px; }
   .visual-story {
     width: min(calc(100% - 20px), 1380px);
     padding: 10px 0 48px;
@@ -675,13 +676,13 @@ img { max-width: 100%; }
     width: min(calc(100% - 28px), var(--max));
   }
 
-  .nav-wrap { min-height: 68px; }
+  .nav-wrap { min-height: 68px; gap: 12px; }
   .brand-lockup { gap: 10px; }
-  .brand-lockup img { width: 118px; }
+  .brand-lockup img { width: clamp(80px, 26vw, 118px); }
   .brand-lockup > span { padding-left: 10px; }
   .brand-lockup strong { font-size: 12px; }
   .brand-lockup small { display: none; }
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; flex: 0 0 44px; }
 
   .main-nav {
     position: absolute;
@@ -700,7 +701,7 @@ img { max-width: 100%; }
   }
 
   .main-nav.open { display: flex; }
-  .main-nav a { padding: 11px 13px; }
+  .main-nav a { min-height: 44px; padding: 11px 13px; }
 
   .main-nav .nav-cta {
     margin-top: 4px;
@@ -710,7 +711,8 @@ img { max-width: 100%; }
   .hero { padding: 48px 0 52px; }
 
   .hero h1 {
-    font-size: clamp(38px, 11.5vw, 52px);
+    font-size: clamp(32px, 9.8vw, 52px);
+    overflow-wrap: break-word;
   }
 
   .hero-text {
@@ -822,12 +824,17 @@ img { max-width: 100%; }
   .principles { border-radius: 18px; }
 
   .principles article {
-    grid-template-columns: 86px 1fr;
-    gap: 11px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
     padding: 16px;
   }
 
-  .principles span { font-size: 13px; }
+  .principles strong,
+  .principles span { overflow-wrap: anywhere; }
+
+  .principles span { font-size: 15px; line-height: 1.5; }
+
+  .contact-link { display: inline-flex; align-items: center; min-height: 44px; }
 
   .contact-section { padding: 0 0 58px; }
 

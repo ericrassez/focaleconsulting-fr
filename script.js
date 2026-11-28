@@ -17,15 +17,15 @@ if (menuButton && navigation) {
   });
 }
 
+const mobileLayout = window.matchMedia("(max-width: 720px)");
 function adaptServiceCards() {
-  const mobile = window.matchMedia("(max-width: 720px)").matches;
   serviceDetails.forEach((item) => {
-    item.open = !mobile;
+    item.open = !mobileLayout.matches;
   });
 }
 
 adaptServiceCards();
-window.addEventListener("resize", adaptServiceCards);
+mobileLayout.addEventListener("change", adaptServiceCards);
 
 const year = document.querySelector("#year");
 if (year) {
