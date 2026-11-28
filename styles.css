@@ -10,10 +10,11 @@
   --blue-soft: #fde8ef;
   --shadow: 0 24px 65px rgba(53, 73, 86, 0.11);
   --max: 1160px;
+  --anchor-offset: 86px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--anchor-offset); }
 
 body {
   margin: 0;
@@ -674,6 +675,10 @@ img { max-width: 100%; }
 }
 
 .contact-section {
+  /* Leave enough scroll range for the final section to reach the navigation. */
+  display: grid;
+  align-content: center;
+  min-block-size: calc(100svh - var(--anchor-offset));
   padding: 72px 0 86px;
   background: #eef3f6;
 }
@@ -828,7 +833,7 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 720px) {
-  html { scroll-padding-top: 76px; }
+  :root { --anchor-offset: 76px; }
   .visual-story {
     width: min(calc(100% - 20px), 1380px);
     padding: 10px 0 48px;
