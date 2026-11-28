@@ -55,6 +55,8 @@ if (motionPreference.matches || !("IntersectionObserver" in window)) {
 
 const credentialsBand = document.querySelector(".credentials-band");
 if (credentialsBand) {
+  const credentialsViewport = credentialsBand.querySelector(".credentials-viewport");
+  const credentialsTrack = credentialsBand.querySelector(".credentials-track");
   const credentialsList = credentialsBand.querySelector(".credentials-list");
   const scrollToggle = credentialsBand.querySelector(".credentials-toggle");
   const repeatedList = credentialsList.cloneNode(true);
@@ -83,4 +85,46 @@ if (credentialsBand) {
   motionPreference.addEventListener("change", applyMotionPreference);
   applyMotionPreference();
   scrollToggle.hidden = false;
+
+  let swipe;
+
+  credentialsViewport.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 ||
+        credentialsBand.dataset.scrollState === "static") return;
+
+    swipe = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    credentialsViewport.setPointerCapture(event.pointerId);
+  });
+
+  credentialsViewport.addEventListener("pointermove", (event) => {
+    if (swipe?.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - swipe.x;
+
+    if (!swipe.animation) {
+      const deltaY = event.clientY - swipe.y;
+      if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+      const [animation] = credentialsTrack.getAnimations();
+      if (!animation) return;
+
+      swipe.animation = animation;
+      swipe.startTime = animation.currentTime ?? 0;
+      swipe.duration = animation.effect.getTiming().duration;
+      swipe.cycleWidth = credentialsList.getBoundingClientRect().width;
+      credentialsBand.setAttribute("data-swiping", "");
+    }
+
+    const position = swipe.startTime - deltaX * swipe.duration / swipe.cycleWidth;
+    swipe.animation.currentTime = ((position % swipe.duration) + swipe.duration) % swipe.duration;
+  });
+
+  function finishSwipe(event) {
+    if (swipe?.pointerId !== event.pointerId) return;
+    swipe = undefined;
+    credentialsBand.removeAttribute("data-swiping");
+  }
+
+  credentialsViewport.addEventListener("pointerup", finishSwipe);
+  credentialsViewport.addEventListener("pointercancel", finishSwipe);
+  credentialsViewport.addEventListener("lostpointercapture", finishSwipe);
 }
