@@ -81,16 +81,16 @@ img { max-width: 100%; }
   text-decoration: none;
 }
 .brand-wordmark {
-  aspect-ratio: 845 / 200;
+  aspect-ratio: 879 / 200;
   overflow: hidden;
 }
 .brand-wordmark img {
   display: block;
-  /* The crop spans 845 pixels starting 18 pixels into the original wordmark. */
-  width: 129.59%;
+  /* Show source pixels 18 through 896 to keep the full E and exclude .EU. */
+  width: 124.5734%;
   max-width: none;
   height: auto;
-  margin-left: -2.13%;
+  margin-left: -2.0478%;
 }
 .brand-qualifier {
   font-size: 0.6875rem;
