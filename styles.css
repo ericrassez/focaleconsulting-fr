@@ -299,6 +299,7 @@ img { max-width: 100%; }
 }
 
 .section { padding: 90px 0; }
+.expertises-section { padding-bottom: 36px; }
 
 .credentials-band {
   --credentials-gap: clamp(1.5rem, 3.5vw, 3.25rem);
@@ -675,10 +676,7 @@ img { max-width: 100%; }
 }
 
 .contact-section {
-  display: grid;
-  align-content: center;
-  min-block-size: calc(84svh - var(--anchor-offset));
-  padding: 72px 0 86px;
+  padding: clamp(24px, 4vw, 48px) 0;
   background: #eef3f6;
 }
 
@@ -925,6 +923,7 @@ img { max-width: 100%; }
   .panel-note { display: none; }
 
   .section { padding: 58px 0; }
+  .expertises-section { padding-bottom: 24px; }
   .section-heading { margin-bottom: 23px; }
 
   .section-heading h2,
@@ -1002,7 +1001,7 @@ img { max-width: 100%; }
 
   .contact-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-  .contact-section { padding: 0 0 58px; }
+  .contact-section { padding: 20px 0 24px; }
 
   .contact-card {
     padding: 28px 21px;
