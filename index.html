@@ -11,6 +11,22 @@
   <link rel="canonical" href="https://focaleconsulting.eu/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css?v=contact-espacement">
+  <style id="contact-spacing-override">
+    #contact.contact-section {
+      min-height: 0 !important;
+      height: auto !important;
+      flex: 0 0 auto;
+      padding-block: 60px !important;
+    }
+    #contact.contact-section > .contact-card {
+      margin-block: 0;
+    }
+    @media (max-width: 767px) {
+      #contact.contact-section {
+        padding-block: 30px !important;
+      }
+    }
+  </style>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Focale Consulting">
